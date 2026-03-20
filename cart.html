@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<!--
+========================================================
+CART PAGE
+--------------------------------------------------------
+Displays all items added to the shopping cart
+Users can:
+1. Increase quantity
+2. Decrease quantity
+3. Remove item
+4. Proceed to checkout
+========================================================
+-->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cart</title>
+
+<!--dark mode preference -->
+<script>
+if(localStorage.getItem("theme") === "dark"){
+document.documentElement.classList.add("dark-mode");
+}
+</script>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+/*
+========================================================
+CART PAGE STYLES
+========================================================
+*/
+
+.cart-container{
+padding:20px;
+}
+
+/* Individual cart item */
+.cart-item{
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:white;
+padding:15px;
+margin-bottom:15px;
+border-radius:10px;
+}
+
+/* Product image */
+.cart-item img{
+width:80px;
+height:80px;
+object-fit:contain;
+}
+
+/* Product info section */
+.cart-info{
+flex:1;
+margin-left:20px;
+}
+
+/* Quantity buttons */
+.cart-actions button{
+margin:3px;
+padding:5px 10px;
+}
+
+/* Cart summary section */
+.summary{
+text-align:center;
+margin-top:30px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<!--
+========================================================
+NAVBAR
+--------------------------------------------------------
+Navigation for cart page
+========================================================
+-->
+<header class="navbar">
+
+<h2>FashionHub</h2>
+
+<nav class="nav-links">
+<a href="index.html">Home</a>
+<a href="wishlist.html">Wishlist ❤️</a>
+<a href="cart.html">Cart 🛒</a>
+</nav>
+
+</header>
+
+
+
+<h1 style="text-align:center">Your Cart</h1>
+
+
+
+<!--
+========================================================
+CART ITEMS CONTAINER
+--------------------------------------------------------
+Products will be dynamically inserted here
+========================================================
+-->
+<div id="cartContainer" class="cart-container"></div>
+
+
+
+<!--
+========================================================
+CART SUMMARY SECTION
+--------------------------------------------------------
+Displays subtotal, delivery charge and total
+========================================================
+-->
+<div id="cartSummary" class="summary"></div>
+
+
+
+<script>
+
+/*
+========================================================
+LOAD CART FROM LOCAL STORAGE
+========================================================
+*/
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+const container = document.getElementById("cartContainer");
+
+container.innerHTML = "";
+
+let total = 0;
+
+
+/*
+========================================================
+DISPLAY CART ITEMS
+--------------------------------------------------------
+Loop through all products in cart and create UI
+========================================================
+*/
+
+cart.forEach((product,index)=>{
+
+/* If quantity does not exist, set default = 1 */
+if(!product.qty){
+product.qty = 1;
+}
+
+let price = product.price * 83;
+
+/* Calculate subtotal */
+total += price * product.qty;
+
+container.innerHTML += `
+
+<div class="cart-item">
+
+<img src="${product.image}">
+
+<div class="cart-info">
+
+<h3>${product.title}</h3>
+
+<p>₹${price.toFixed(0)}</p>
+
+<div class="cart-actions">
+
+<button onclick="decreaseQty(${index})">➖</button>
+
+<span>${product.qty}</span>
+
+<button onclick="increaseQty(${index})">➕</button>
+
+</div>
+
+<br>
+
+<button onclick="removeItem(${index})">❌ Remove</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+
+/*
+========================================================
+CART SUMMARY CALCULATION
+========================================================
+*/
+
+const delivery = 50;
+
+const finalTotal = total + delivery;
+
+document.getElementById("cartSummary").innerHTML = `
+
+<h3>Subtotal : ₹${total.toFixed(0)}</h3>
+
+<h3>Delivery : ₹${delivery}</h3>
+
+<hr>
+
+<h2>Total : ₹${finalTotal.toFixed(0)}</h2>
+
+<a href="checkout.html">
+
+<button>Proceed to Checkout</button>
+
+</a>
+
+`;
+
+
+/*
+========================================================
+INCREASE QUANTITY
+--------------------------------------------------------
+Adds +1 to product quantity
+========================================================
+*/
+
+function increaseQty(index){
+
+cart[index].qty++;
+
+localStorage.setItem("cart", JSON.stringify(cart));
+
+location.reload();
+
+}
+
+
+/*
+========================================================
+DECREASE QUANTITY
+--------------------------------------------------------
+Reduces quantity but never below 1
+========================================================
+*/
+
+function decreaseQty(index){
+
+if(cart[index].qty > 1){
+cart[index].qty--;
+}
+
+localStorage.setItem("cart", JSON.stringify(cart));
+
+location.reload();
+
+}
+
+
+/*
+========================================================
+REMOVE ITEM FROM CART
+========================================================
+*/
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+localStorage.setItem("cart", JSON.stringify(cart));
+
+location.reload();
+
+}
+
+</script>
+<!-- Main JavaScript file -->
+<script src="js/app.js"></script>
+
+
+</body>
+
+</html>
+

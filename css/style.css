@@ -1,0 +1,1067 @@
+
+/*
+========================================================
+GLOBAL COLOR VARIABLES
+--------------------------------------------------------
+These variables allow easy theme customization
+========================================================
+*/
+:root{
+
+--primary:#4f46e5;
+--accent:#ff7a18;
+--bg:#f5f6fa;
+--card:#ffffff;
+--text:#1f2933;
+
+}
+
+
+/*
+========================================================
+GLOBAL PAGE STYLES
+========================================================
+*/
+body{
+
+background:var(--bg);
+font-family:Arial, Helvetica, sans-serif;
+color:var(--text);
+transition: background 0.3s ease, color 0.3s ease;
+padding-top:70px;
+
+}
+
+
+
+/*
+========================================================
+NAVBAR
+--------------------------------------------------------
+Top navigation bar containing:
+logo, links, icons, and dark mode toggle
+========================================================
+*/
+
+.navbar{
+
+background:var(--primary);
+color:white;
+
+padding:15px 30px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+position:fixed;
+top:0;
+left:0;
+
+width:100%;
+
+z-index:9999;
+
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+}
+
+
+/*
+========================================================
+NAVIGATION LINKS
+========================================================
+*/
+.nav-links{
+display:flex;
+gap:20px;
+}
+
+.nav-links a{
+
+color:white;
+text-decoration:none;
+font-weight:500;
+
+}
+
+.nav-links a:hover{
+color:#dbeafe;
+}
+
+
+/*
+========================================================
+NAV ICONS (Cart + Wishlist)
+========================================================
+*/
+.nav-icons{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.icon{
+position:relative;
+font-size:22px;
+text-decoration:none;
+color:white;
+}
+
+/* Cart / Wishlist number badge */
+.badge{
+
+background:var(--accent);
+color:white;
+
+border-radius:50%;
+padding:3px 8px;
+
+font-size:12px;
+
+position:absolute;
+top:-5px;
+right:-10px;
+
+}
+
+
+
+/*
+========================================================
+HERO BANNER SECTION
+--------------------------------------------------------
+Main promotional banner on homepage
+========================================================
+*/
+.hero{
+
+height:300px;
+
+background:linear-gradient(135deg,#4f46e5,#9333ea);
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+color:white;
+text-align:center;
+
+margin-bottom:30px;
+
+}
+
+.hero h1{
+font-size:42px;
+}
+
+.hero button{
+
+margin-top:15px;
+
+background:white;
+color:#4f46e5;
+
+font-weight:bold;
+
+}
+
+
+
+/*
+========================================================
+PRODUCT GRID LAYOUT
+--------------------------------------------------------
+Responsive grid for displaying products
+========================================================
+*/
+.product-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:20px;
+padding:20px;
+
+}
+
+
+
+/*
+========================================================
+PRODUCT CARD
+--------------------------------------------------------
+Each individual product item
+========================================================
+*/
+.product-card{
+
+background:var(--card);
+
+border-radius:12px;
+
+padding:15px;
+
+transition:0.3s;
+
+}
+
+.product-card:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 12px 30px rgba(0,0,0,0.2);
+
+}
+
+
+
+/*
+========================================================
+PRODUCT IMAGE
+========================================================
+*/
+.product{
+animation:fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+.product-img{
+
+width:100%;
+height:200px;
+
+object-fit:contain;
+
+transition:transform 0.4s ease;
+
+cursor:pointer;
+
+}
+
+/* Image zoom effect on hover */
+.product-card:hover .product-img{
+transform:scale(1.08);
+}
+
+
+
+/*
+========================================================
+PRODUCT HOVER ACTION BUTTONS
+--------------------------------------------------------
+Buttons appear when hovering over a product
+( Wishlist ❤️ | Quick View 👁 | Add to Cart 🛒 )
+========================================================
+*/
+.product-hover{
+
+position:absolute;
+
+top:10px;
+right:10px;
+
+display:flex;
+flex-direction:column;
+
+gap:10px;
+
+opacity:0;
+
+transform:translateY(-10px);
+
+transition:0.3s;
+
+}
+
+.product-card:hover .product-hover{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+.product-hover button{
+
+border:none;
+background:black;
+
+color:white;
+
+padding:6px;
+
+border-radius:5px;
+
+cursor:pointer;
+
+}
+
+.product-hover button:hover{
+background:#333;
+}
+
+
+
+/*
+========================================================
+BUTTON STYLING
+========================================================
+*/
+button{
+
+background:var(--primary);
+
+color:white;
+
+border:none;
+
+padding:8px 15px;
+
+border-radius:6px;
+
+cursor:pointer;
+
+transition:0.2s;
+
+}
+
+button:hover{
+background:var(--accent);
+}
+
+
+
+/*
+========================================================
+PRODUCT RATING
+========================================================
+*/
+.rating{
+
+color:orange;
+
+font-size:14px;
+
+margin:5px 0;
+
+}
+
+
+
+/*
+========================================================
+CATEGORY FILTER BUTTONS
+========================================================
+*/
+.filters{
+
+text-align:center;
+margin:20px;
+
+}
+
+.filters button{
+
+margin:5px;
+padding:8px 15px;
+
+cursor:pointer;
+
+}
+
+
+
+/*
+========================================================
+CHECKOUT FORM
+========================================================
+*/
+.checkout-form{
+
+max-width:400px;
+
+margin:30px auto;
+
+display:flex;
+
+flex-direction:column;
+
+gap:10px;
+
+}
+
+.checkout-form input,
+.checkout-form select{
+
+padding:10px;
+
+}
+
+
+
+/*
+========================================================
+PRODUCT IMAGE ZOOM EFFECT
+========================================================
+*/
+.zoom-img{
+
+width:300px;
+
+transition:transform 0.3s ease;
+
+cursor:zoom-in;
+
+}
+
+.zoom-img:hover{
+transform:scale(1.4);
+}
+
+
+
+/*
+========================================================
+CART ICON ANIMATION
+--------------------------------------------------------
+Shaking animation when item added to cart
+========================================================
+*/
+@keyframes shake {
+
+0% { transform: rotate(0deg); }
+25% { transform: rotate(10deg); }
+50% { transform: rotate(-10deg); }
+75% { transform: rotate(10deg); }
+100% { transform: rotate(0deg); }
+
+}
+
+.cart-animate {
+animation: shake 0.5s;
+}
+
+
+
+/*
+========================================================
+SKELETON LOADING PLACEHOLDER
+--------------------------------------------------------
+Shown while products load from API
+========================================================
+*/
+.loader{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:20px;
+
+padding:20px;
+
+}
+
+.skeleton{
+
+height:260px;
+
+border-radius:10px;
+
+background:linear-gradient(
+90deg,
+#eeeeee 25%,
+#dddddd 50%,
+#eeeeee 75%
+);
+
+background-size:200% 100%;
+
+animation:skeleton-loading 1.5s infinite;
+
+}
+
+@keyframes skeleton-loading{
+
+0%{
+background-position:200% 0;
+}
+
+100%{
+background-position:-200% 0;
+}
+
+}
+
+
+
+/*
+========================================================
+QUICK VIEW MODAL
+--------------------------------------------------------
+Popup window for quick product preview
+========================================================
+*/
+.quick-view{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.6);
+
+display:none;
+
+justify-content:center;
+align-items:center;
+
+z-index:1000;
+
+}
+
+.quick-view-content{
+
+background:var(--card);
+
+color:var(--text);
+
+padding:20px;
+
+border-radius:12px;
+
+text-align:center;
+
+width:350px;
+
+max-width:90%;   /* important for mobile */
+
+position:relative;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+
+}
+
+.quick-view-content img{
+
+width:180px;
+
+height:180px;
+
+object-fit:contain;
+
+margin-bottom:15px;
+
+}
+.close-btn{
+
+position:absolute;
+
+top:10px;
+right:15px;
+
+cursor:pointer;
+
+font-size:20px;
+
+}
+
+
+
+/*
+========================================================
+TOAST NOTIFICATION
+--------------------------------------------------------
+Used for success messages like:
+✔ Added to cart
+❤️ Added to wishlist
+========================================================
+*/
+.toast{
+
+position:fixed;
+
+bottom:30px;
+left:50%;
+
+transform:translateX(-50%) scale(0.8);
+
+background:#16a34a;
+
+color:white;
+
+padding:12px 20px;
+
+border-radius:10px;
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+font-weight:500;
+
+opacity:0;
+
+transition:all 0.4s ease;
+
+z-index:3000;
+
+}
+
+.toast.show{
+
+opacity:1;
+
+transform:translateX(-50%) scale(1);
+
+}
+
+.check{
+
+font-size:18px;
+
+background:white;
+
+color:#16a34a;
+
+border-radius:50%;
+
+width:22px;
+
+height:22px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-weight:bold;
+
+}
+
+
+
+/*
+========================================================
+WISHLIST HEART BUTTON
+========================================================
+*/
+.wishlist-btn{
+
+background:white;
+
+border:none;
+
+font-size:20px;
+
+cursor:pointer;
+
+transition:transform 0.2s;
+
+}
+
+.wishlist-btn:hover{
+transform:scale(1.2);
+}
+
+.wishlist-btn:active{
+transform:scale(1.4);
+}
+
+
+
+/*
+========================================================
+DELIVERY INFORMATION BOX
+--------------------------------------------------------
+Shows delivery benefits on product page
+========================================================
+*/
+.delivery-info{
+
+margin-top:20px;
+
+padding:10px;
+
+border:1px solid #eee;
+
+border-radius:8px;
+
+background:#fafafa;
+
+}
+
+.delivery-info p{
+
+margin:5px 0;
+
+font-size:14px;
+
+}
+
+
+
+/*
+========================================================
+DARK MODE STYLING
+--------------------------------------------------------
+Applies when body has class "dark-mode"
+========================================================
+*/
+.dark-mode{
+
+background:#111;
+
+color:white;
+
+}
+
+.dark-mode .product-card{
+
+background:#1e1e1e;
+
+color:white;
+
+}
+
+.dark-mode .navbar{
+background:#000;
+}
+
+.dark-mode .delivery-info{
+
+background:#1e1e1e;
+
+border-color:#333;
+
+}
+
+.dark-mode button{
+
+background:#333;
+
+color:white;
+
+}
+
+
+/*recentproducts*/
+#recentProducts .product{
+cursor:pointer;
+transition:0.3s;
+}
+
+#recentProducts .product:hover{
+transform:translateY(-5px);
+}
+
+.discount-badge{
+
+position:absolute;
+
+top:10px;
+left:10px;
+
+background:#ff3b30;
+
+color:white;
+
+padding:4px 8px;
+
+font-size:12px;
+
+border-radius:5px;
+
+font-weight:bold;
+
+}
+
+/* make card relative for badge positioning */
+
+.product-card{
+
+background:rgba(255,255,255,0.08);
+
+border-radius:16px;
+
+padding:18px;
+
+backdrop-filter:blur(10px);
+
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+
+transition:transform 0.35s ease, box-shadow 0.35s ease;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.product-card:hover{
+
+transform:translateY(-12px) scale(1.02);
+
+box-shadow:0 20px 40px rgba(0,0,0,0.35);
+
+}
+
+.product-card:hover .discount-badge{
+background:#ff7a18;
+}
+
+/* =========================================
+CART DRAWER STYLE
+========================================= */
+
+.cart-drawer{
+
+position:fixed;
+
+top:0;
+right:0;
+
+width:350px;
+max-width:100%;   /* important */
+
+height:100%;
+
+background:var(--card);
+
+box-shadow:-3px 0 10px rgba(0,0,0,0.3);
+
+padding:20px;
+
+transform:translateX(100%);
+
+transition:transform 0.4s ease;
+
+z-index:2000;
+
+overflow-y:auto;
+
+}
+
+/* When opened */
+.cart-drawer.open{
+transform:translateX(0);
+}
+
+.drawer-item{
+display:flex;
+align-items:center;
+margin-bottom:15px;
+color: #000;
+}
+
+.drawer-item img{
+width:50px;
+height:50px;
+object-fit:contain;
+margin-right:10px;
+}
+
+/*scrollbar styling for cart drawer*/
+html, body{
+margin:0;
+padding:0;
+overflow-x:hidden;
+}
+::-webkit-scrollbar{
+width:6px;
+}
+
+::-webkit-scrollbar-track{
+background:transparent;
+}
+
+::-webkit-scrollbar-thumb{
+background:#4f46e5;
+border-radius:10px;
+}
+
+/* ===============================
+DARK MODE FIXES
+=============================== */
+
+.dark .quick-view-content{
+background:#1e1e1e;
+color:white;
+}
+
+.dark .cart-drawer{
+background:#1e1e1e;
+color:white;
+}
+
+.dark .drawer-item p{
+color:white;
+}
+
+/*search suggestions*/
+.search-box{
+position:relative;
+}
+
+
+
+p.suggestions{
+
+position:absolute;
+
+top:40px;
+left:0;
+
+width:100%;
+
+background:white;
+
+color:black;   /* ADD THIS LINE */
+
+border-radius:8px;
+
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+
+display:none;
+
+z-index:2000;
+
+}
+
+.suggestions div{
+
+padding:10px;
+
+cursor:pointer;
+
+border-bottom:1px solid #eee;
+
+.suggestions{
+
+position:absolute;
+
+top:40px;
+left:0;
+
+width:100%;
+
+background:white;
+
+color:black;   /* ADD THIS LINE */
+
+border-radius:8px;
+
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+
+display:none;
+
+z-index:2000;
+
+}
+
+}
+
+.suggestions div:hover{
+
+background:#f3f4f6;
+color: #000;
+
+}
+
+/*sort dropdown*/
+.sort-box{
+text-align:center;
+margin:20px;
+}
+
+.sort-box select{
+padding:8px 12px;
+border-radius:6px;
+border:none;
+cursor:pointer;
+}
+
+/*responsive adjustments*/
+@media (max-width:768px){
+    body{
+        padding-top: 140px;
+    }
+
+.navbar{
+flex-direction:column;
+align-items:flex-start;
+gap:10px;
+}
+
+.nav-links{
+flex-wrap:wrap;
+gap: 10px;
+}
+
+.product-grid{
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+}
+
+.hero h1{
+font-size:28px;
+}
+.product-hover{
+opacity:1;
+transform:none;
+position:static;
+flex-direction:row;
+justify-content:center;
+margin-top:10px;
+}
+
+
+}
+@media (max-width:480px){
+
+.product-grid{
+grid-template-columns:1fr;
+padding: 10px;
+}
+.product-card{width: 100%;
+box-sizing: border-box;
+margin: 0 auto;}
+.product-hover{
+    flex-direction:column;
+justify-content:center;
+align-items: center;
+}
+
+
+.navbar{
+padding:10px;
+}
+*{
+box-sizing: border-box;}
+
+}

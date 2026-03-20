@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<!--
+========================================================
+PRODUCT DETAILS PAGE
+--------------------------------------------------------
+Displays detailed information of a selected product
+========================================================
+-->
+
+<title>Product Details</title>
+
+<!--dark mode preference -->
+<script>
+if(localStorage.getItem("theme") === "dark"){
+document.documentElement.classList.add("dark-mode");
+}
+</script>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+<!--
+========================================================
+NAVBAR
+--------------------------------------------------------
+Simple navigation bar with store name
+and back button to homepage
+========================================================
+-->
+<header class="navbar">
+
+<h2>FashionHub</h2>
+
+<a href="index.html">⬅ Back</a>
+
+</header>
+
+
+
+<!--
+========================================================
+PRODUCT DETAILS CONTAINER
+--------------------------------------------------------
+Product information will be inserted dynamically
+using JavaScript
+========================================================
+-->
+<div id="productDetails" class="product"></div>
+
+
+
+<!--
+========================================================
+RECOMMENDATION SECTION
+--------------------------------------------------------
+Shows other products the user may like
+========================================================
+-->
+<h2 style="margin-top:40px">You may also like</h2>
+
+<div id="recommendations" class="product-grid"></div>
+
+<h2 style="margin-top:40px">Recently Viewed</h2>
+
+<div id="recentProducts" class="product-grid"></div>
+
+<script>
+    /* =========================================
+DISPLAY RECENTLY VIEWED PRODUCTS
+========================================= */
+
+let recentProducts =
+JSON.parse(localStorage.getItem("recentProducts")) || [];
+
+const recentContainer =
+document.getElementById("recentProducts");
+
+recentProducts.forEach(item => {
+
+recentContainer.innerHTML += `
+
+<div class="product"
+onclick='localStorage.setItem("selectedProduct",
+JSON.stringify(${JSON.stringify(item)}));
+window.location.href="product.html"'>
+
+<img src="${item.image}">
+
+<h4>${item.title.substring(0,25)}</h4>
+
+<p>₹${(item.price*83).toFixed(0)}</p>
+
+</div>
+
+`;
+
+});
+
+/*
+========================================================
+LOAD SELECTED PRODUCT
+--------------------------------------------------------
+The selected product is saved in localStorage
+when the user clicks a product on the homepage
+========================================================
+*/
+
+let product = JSON.parse(localStorage.getItem("selectedProduct"))
+
+/* =========================================
+SAVE RECENTLY VIEWED PRODUCT
+========================================= */
+
+let recent = JSON.parse(localStorage.getItem("recentProducts")) || [];
+
+/* remove if already exists */
+recent = recent.filter(p => p.id !== product.id);
+
+/* add current product at beginning */
+recent.unshift(product);
+
+/* keep only last 4 products */
+recent = recent.slice(0,4);
+
+localStorage.setItem("recentProducts", JSON.stringify(recent));
+const container = document.getElementById("productDetails")
+
+/* Safety check */
+if(!product){
+container.innerHTML = "<p>Product not found</p>"
+}
+
+/*
+========================================================
+DISPLAY PRODUCT DETAILS
+========================================================
+*/
+
+container.innerHTML = `
+
+<img src="${product.image}" class="zoom-img">
+
+<h2>${product.title}</h2>
+
+<p>⭐ ${product.rating.rate}</p>
+
+<p>${product.description}</p>
+
+<h3>₹${(product.price * 83).toFixed(0)}</h3>
+
+<button onclick="addToCart()">Add to Cart</button>
+
+`
+
+
+
+/*
+========================================================
+ADD PRODUCT TO CART
+--------------------------------------------------------
+1. Get cart from localStorage
+2. Add current product
+3. Save updated cart
+========================================================
+*/
+
+function addToCart(){
+
+let cart = JSON.parse(localStorage.getItem("cart")) || []
+
+cart.push(product)
+
+localStorage.setItem("cart", JSON.stringify(cart))
+
+alert("Added to cart")
+
+}
+
+
+
+/*
+========================================================
+PRODUCT RECOMMENDATIONS
+--------------------------------------------------------
+Fetch products from API and display first 4 items
+========================================================
+*/
+
+
+fetch("https://fakestoreapi.com/products")
+
+.then(res => res.json())
+
+.then(data => {
+
+const rec = document.getElementById("recommendations")
+
+data.slice(0,4).forEach(item => {
+
+rec.innerHTML += `
+
+<div class="product">
+
+<img src="${item.image}">
+
+<h4>${item.title.substring(0,20)}</h4>
+
+<p>₹${(item.price*83).toFixed(0)}</p>
+
+</div>
+
+`
+
+})
+
+})
+
+
+</script>
+
+<!-- Main JavaScript file -->
+<script src="js/app.js"></script>
+
+
+</body>
+
+</html>
+

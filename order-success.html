@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<!--
+========================================================
+ORDER SUCCESS PAGE
+--------------------------------------------------------
+This page appears after a user successfully places
+an order.
+
+Features:
+1. Displays order confirmation
+2. Generates a random order ID
+3. Clears the cart from localStorage
+4. Allows user to continue shopping
+========================================================
+-->
+
+<title>Order Success</title>
+
+<!--dark mode preference -->
+<script>
+if(localStorage.getItem("theme") === "dark"){
+document.documentElement.classList.add("dark-mode");
+}
+</script>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+/*
+========================================================
+SUCCESS PAGE STYLING
+--------------------------------------------------------
+Centers the success message and styles the text
+========================================================
+*/
+
+.success{
+text-align:center;
+margin-top:100px;
+}
+
+/* Main success heading */
+.success h1{
+color:green;
+font-size:40px;
+}
+
+/* Description text */
+.success p{
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<!--
+========================================================
+SUCCESS MESSAGE CONTAINER
+--------------------------------------------------------
+Displays confirmation and order details
+========================================================
+-->
+<div class="success">
+
+<h1>🎉 Order Placed Successfully</h1>
+
+<p>Your order ID is: <span id="orderId"></span></p>
+
+<p>Estimated Delivery: 3 – 5 days</p>
+
+<!-- Button to return to homepage -->
+<a href="index.html">
+<button>Continue Shopping</button>
+</a>
+
+</div>
+
+
+
+<script>
+
+/*
+========================================================
+GENERATE ORDER ID
+--------------------------------------------------------
+Creates a random order number to simulate
+a real e-commerce order ID
+========================================================
+*/
+
+const orderId = Math.floor(Math.random()*100000);
+
+document.getElementById("orderId").innerText = "#" + orderId;
+
+
+
+/*
+========================================================
+CLEAR CART
+--------------------------------------------------------
+Once the order is placed, remove cart items
+from localStorage
+========================================================
+*/
+
+localStorage.removeItem("cart");
+
+</script>
+
+
+<!-- Main JavaScript file -->
+<script src="js/app.js"></script>
+
+</body>
+
+</html>
+

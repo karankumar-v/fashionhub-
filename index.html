@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<!--
+========================================================
+PAGE META DATA
+--------------------------------------------------------
+Defines character encoding and responsive viewport
+========================================================
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FashionHub</title>
+
+<!--dark mode preference -->
+<script>
+if(localStorage.getItem("theme") === "dark"){
+document.documentElement.classList.add("dark-mode");
+}
+</script>
+
+<!-- Main stylesheet -->
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+<!--
+========================================================
+NAVIGATION BAR
+--------------------------------------------------------
+Contains:
+1. Logo
+2. Navigation links
+3. Search bar
+4. Wishlist + Cart icons
+5. Dark mode toggle
+========================================================
+-->
+<header class="navbar">
+
+<div class="logo">FashionHub</div>
+
+<nav class="nav-links">
+<a href="index.html">Home</a>
+<a href="index.html">Products</a>
+<a href="wishlist.html">Wishlist ❤️</a>
+<a href="cart.html">Cart 🛒</a>
+</nav>
+
+<!-- Search bar for products -->
+<div class="search-box">
+
+<input type="text" id="search" placeholder="Search products">
+
+<div id="suggestions" class="suggestions"></div>
+
+</div>
+
+<!-- Icons section -->
+<div class="nav-icons">
+
+<!-- Wishlist Icon -->
+<a href="wishlist.html" class="icon">
+❤️
+<span id="wishlistCount" class="badge">0</span>
+</a>
+
+<!-- Cart Icon -->
+<div class="icon" id="cartIcon" onclick="openCartDrawer()">
+🛒
+<span id="cartCount" class="badge">0</span>
+</div>
+
+<!-- Dark Mode Toggle -->
+<button id="darkToggle">🌙</button>
+
+</div>
+
+</header>
+
+
+<!--
+========================================================
+HERO SECTION
+--------------------------------------------------------
+This is the banner area shown at the top of the page
+Used for promotions like sales or offers
+========================================================
+-->
+<section class="hero">
+
+<div class="hero-text">
+
+<h1>🔥 Summer Sale</h1>
+
+<p>Up to 50% OFF on Fashion</p>
+
+<!-- Scrolls the page to product section -->
+<button onclick="window.scrollTo(0,600)">Shop Now</button>
+
+</div>
+
+</section>
+
+
+
+<!--
+========================================================
+PRODUCT CATEGORY FILTER
+--------------------------------------------------------
+Allows users to filter products by category
+========================================================
+-->
+<div class="filters">
+
+<button onclick="filterCategory('all')">All</button>
+
+<button onclick="filterCategory(`men's clothing`)">
+Men's Clothing
+</button>
+
+<button onclick="filterCategory(`women's clothing`)">
+Women's Clothing
+</button>
+
+</div>
+
+
+
+<!--
+========================================================
+SKELETON LOADING ANIMATION
+--------------------------------------------------------
+Displays placeholder cards while products load
+========================================================
+-->
+<div id="loader" class="loader"></div>
+
+<div class="sort-box">
+
+<label>Sort By:</label>
+
+<select id="sortSelect">
+
+<option value="default">Default</option>
+
+<option value="low">Price: Low → High</option>
+
+<option value="high">Price: High → Low</option>
+
+<option value="rating">Highest Rated</option>
+
+</select>
+
+</div>
+
+<!--
+========================================================
+PRODUCT GRID
+--------------------------------------------------------
+All products from the API will be dynamically inserted
+here using JavaScript
+========================================================
+-->
+<section id="productContainer" class="product-grid"></section>
+
+
+
+<!--
+========================================================
+QUICK VIEW MODAL
+--------------------------------------------------------
+Popup modal that shows product details quickly
+without opening the product page
+========================================================
+-->
+<div id="quickViewModal" class="quick-view">
+
+<div class="quick-view-content">
+
+<span class="close-btn" onclick="closeQuickView()">✖</span>
+
+<img id="quickImg">
+
+<h2 id="quickTitle"></h2>
+
+<p id="quickPrice"></p>
+
+<p id="quickRating"></p>
+
+<button id="quickCartBtn">Add to Cart</button>
+
+</div>
+
+</div>
+
+
+
+<!--
+========================================================
+TOAST NOTIFICATION
+--------------------------------------------------------
+Used for showing messages like:
+✔ Added to cart
+❤️ Added to wishlist
+========================================================
+-->
+<div id="toast" class="toast">
+
+<span class="check">✔</span>
+
+<span id="toastMsg"></span>
+
+</div>
+
+<!-- =========================================
+CART SLIDE DRAWER
+========================================= -->
+
+<div id="cartDrawer" class="cart-drawer">
+
+<h2>Your Cart 🛒</h2>
+
+<div id="drawerItems"></div>
+
+<h3 id="drawerTotal"></h3>
+
+<button onclick="goToCart()">Open Full Cart</button>
+
+</div>
+
+<!-- Main JavaScript file -->
+<script src="js/app.js"></script>
+
+
+</body>
+
+</html>

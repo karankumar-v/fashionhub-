@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<!--
+========================================================
+WISHLIST PAGE
+--------------------------------------------------------
+Displays all products the user saved to wishlist.
+
+Features:
+1. View wishlist products
+2. Remove product from wishlist
+3. Move product to cart
+========================================================
+-->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wishlist</title>
+
+<!--dark mode preference -->
+<script>
+if(localStorage.getItem("theme") === "dark"){
+document.documentElement.classList.add("dark-mode");
+}
+</script>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+<!--
+========================================================
+NAVBAR
+--------------------------------------------------------
+Simple header with store name and back button
+========================================================
+-->
+<header class="navbar">
+
+<h2>FashionHub</h2>
+
+<a href="index.html" style="color: azure;">⬅ Back to Shop</a>
+
+</header>
+
+
+
+<!--
+========================================================
+PAGE TITLE
+========================================================
+-->
+<h1 style="text-align:center">Your Wishlist ❤️</h1>
+
+
+
+<!--
+========================================================
+WISHLIST PRODUCT CONTAINER
+--------------------------------------------------------
+Products will be inserted dynamically using JavaScript
+========================================================
+-->
+<div id="wishlistContainer" class="product-grid"></div>
+
+
+
+<script>
+
+/*
+========================================================
+LOAD WISHLIST FROM LOCAL STORAGE
+========================================================
+*/
+
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+const container = document.getElementById("wishlistContainer");
+
+
+
+/*
+========================================================
+DISPLAY WISHLIST PRODUCTS
+--------------------------------------------------------
+Loop through all wishlist items and create product UI
+========================================================
+*/
+
+wishlist.forEach((product,index)=>{
+
+container.innerHTML += `
+
+<div class="product">
+
+<img src="${product.image}">
+
+<h3>${product.title}</h3>
+
+<p>₹${(product.price * 83).toFixed(0)}</p>
+
+<button onclick="removeItem(${index})">
+Remove
+</button>
+
+<button onclick="moveToCart(${index})">
+Move to Cart
+</button>
+
+</div>
+
+`;
+
+});
+
+
+
+/*
+========================================================
+REMOVE PRODUCT FROM WISHLIST
+--------------------------------------------------------
+Deletes item from wishlist and updates localStorage
+========================================================
+*/
+
+function removeItem(index){
+
+wishlist.splice(index,1);
+
+localStorage.setItem("wishlist",JSON.stringify(wishlist));
+
+location.reload();
+
+}
+
+
+
+/*
+========================================================
+MOVE PRODUCT TO CART
+--------------------------------------------------------
+1. Add selected product to cart
+2. Remove it from wishlist
+3. Update localStorage
+========================================================
+*/
+
+function moveToCart(index){
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+cart.push(wishlist[index]);
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+wishlist.splice(index,1);
+
+localStorage.setItem("wishlist",JSON.stringify(wishlist));
+
+location.reload();
+
+}
+
+</script>
+
+<!-- Main JavaScript file -->
+<script src="js/app.js"></script>
+
+
+</body>
+
+</html>
+
+
+
+
